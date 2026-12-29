@@ -14,31 +14,36 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Language strings of the block_profilespecifichtml plugin.
+ *
+ * @package block_profilespecifichtml
+ * @copyright 2012 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['profilespecifichtml:addinstance'] = 'Can add instance';
-$string['profilespecifichtml:myaddinstance'] = 'Can add instance to My page';
-
-// Privacy.
-$string['privacy:metadata'] = 'The Profile Specific HTML Block does not directly store any personal data about any user.';
-
-$string['blockname'] = 'HTML (on profile field)';
-$string['pluginname'] = 'HTML (on profile field)';
-$string['pluginname_help'] = 'A block that displays a content if conditions on user profile fields are matched.';
-$string['newhtmlblock'] = 'New Profile Html Block';
-$string['leaveblanktohide'] = 'Leave blank to hide';
-$string['configtitle'] = 'Visible title of the block';
-$string['configprofilefield1'] = 'Profile field 1';
-$string['configprofilefield2'] = 'Profile field 2';
-$string['configprofilevalue1'] = 'Profile value 1';
-$string['configprofilevalue2'] = 'Profile value 2';
-$string['configprofileop'] = 'Operator';
-$string['minus'] = '(ignore)';
 $string['and'] = 'AND';
-$string['or'] = 'OR';
-$string['xor'] = 'OR (Excl)';
+$string['blockname'] = 'HTML (on profile field)';
+$string['configcontentforall'] = 'Block content for all users';
 $string['configcontentwhenmatch'] = 'Block content for matching users';
 $string['configcontentwhennomatch'] = 'Block content unmatching users';
-$string['configcontentforall'] = 'Block content for all users';
+$string['configprofilefield1'] = 'Profile field 1';
+$string['configprofilefield2'] = 'Profile field 2';
+$string['configprofileop'] = 'Operator';
+$string['configprofilevalue1'] = 'Profile value 1';
+$string['configprofilevalue2'] = 'Profile value 2';
+$string['configtitle'] = 'Visible title of the block';
+$string['leaveblanktohide'] = 'Leave blank to hide';
+$string['minus'] = '(ignore)';
+$string['newhtmlblock'] = 'New Profile Html Block';
+$string['or'] = 'OR';
+$string['pluginname'] = 'HTML (on profile field)';
+$string['pluginname_help'] = 'A block that displays a content if conditions on user profile fields are matched.';
+$string['privacy:metadata'] = 'The Profile Specific HTML Block does not directly store any personal data about any user.';
+$string['profilespecifichtml:addinstance'] = 'Can add instance';
+$string['profilespecifichtml:myaddinstance'] = 'Can add instance to My page';
+$string['xor'] = 'OR (Excl)';

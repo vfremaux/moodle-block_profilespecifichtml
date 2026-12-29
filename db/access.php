@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Capabilities definition of the block_profilespecifichtml plugin.
+ *
  * @package   block_profilespecifichtml
- * @category  blocks
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -28,24 +29,24 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$capabilities = array(
+$capabilities = [
 
-    'block/profilespecifichtml:addinstance' => array(
+    'block/profilespecifichtml:addinstance' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_BLOCK,
-        'legacy' => array(
+        'legacy' => [
             'teacher' => CAP_ALLOW,
             'editingteacher' => CAP_ALLOW,
             'coursecreator' => CAP_ALLOW,
-            'manager' => CAP_ALLOW
-        )
-    ),
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 
-    'block/profilespecifichtml:myaddinstance' => array(
+    'block/profilespecifichtml:myaddinstance' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_BLOCK,
-        'legacy' => array(
-            'manager' => CAP_ALLOW
-        )
-    ),
-);
+        'legacy' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
+];

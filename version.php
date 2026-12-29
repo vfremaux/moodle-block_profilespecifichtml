@@ -20,6 +20,7 @@
  * @package    block_profilespecifichtml
  * @author     valery fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2012 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -36,4 +37,4 @@ $plugin->release = '4.5.0 (build 2016083100)';
 $plugin->supported = [401, 405];
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0001';
+$plugin->codeincrement = '4.5.0003';
