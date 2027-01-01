@@ -39,7 +39,6 @@ require_once($CFG->dirroot.'/lib/filelib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class block_profilespecifichtml extends block_base {
-
     /**
      * Standard initialization.
      */
@@ -113,21 +112,27 @@ class block_profilespecifichtml extends block_base {
             return $this->content;
         }
 
-        $filteropt = new stdClass;
+        $filteropt = new stdClass();
         $filteropt->overflowdiv = true;
         if ($this->content_is_trusted()) {
             // Fancy html allowed only on course, category and system blocks.
             $filteropt->noclean = true;
         }
 
-        $this->content = new stdClass;
+        $this->content = new stdClass();
 
         if (!isset($this->config)) {
-            $this->config = new StdClass;
+            $this->config = new StdClass();
         }
 
-        $this->config->text_all = file_rewrite_pluginfile_urls(@$this->config->text_all, 'pluginfile.php',
-                                                            $this->context->id, 'block_profilespecifichtml', 'content', null);
+        $this->config->text_all = file_rewrite_pluginfile_urls(
+            @$this->config->text_all,
+            'pluginfile.php',
+            $this->context->id,
+            'block_profilespecifichtml',
+            'content',
+            null
+        );
         $this->content->text = !empty($this->config->text_all) ? format_text($this->config->text_all, FORMAT_HTML, $filteropt) : '';
 
         if (empty($this->config->field1) && empty($this->config->field2)) {
@@ -148,46 +153,37 @@ class block_profilespecifichtml extends block_base {
         }
 
         switch ($this->config->op1) {
-
-            case '~=': {
+            case '~=':
                 $res1 = preg_match("/{$this->config->value1}/", "{$uservalue}");
                 break;
-            }
 
             case '==':
-            case '=': {
+            case '=':
                 $res1 = $this->config->value1 == $uservalue;
                 break;
-            }
 
-            case '!=': {
+            case '!=':
                 $res1 = $this->config->value1 != $uservalue;
                 break;
-            }
 
-            case '>': {
+            case '>':
                 $res1 = $uservalue > $this->config->value1;
                 break;
-            }
 
-            case '<': {
+            case '<':
                 $res1 = $uservalue < $this->config->value1;
                 break;
-            }
 
-            case '>=': {
+            case '>=':
                 $res1 = $uservalue >= $this->config->value1;
                 break;
-            }
 
-            case '<=': {
+            case '<=':
                 $res1 = $uservalue <= $this->config->value1;
                 break;
-            }
         }
 
         if ($this->config->op) {
-
             if (!empty($this->config->field2)) {
                 if (is_numeric($this->config->field2) && $this->config->field2 > 0) {
                     $params = ['fieldid' => $this->config->field2, 'userid' => $USER->id];
@@ -199,71 +195,72 @@ class block_profilespecifichtml extends block_base {
             }
 
             switch ($this->config->op2) {
-                case '~=': {
+                case '~=':
                     $res2 = preg_match("/{$this->config->value2}/", "{$uservalue}");
                     break;
-                }
 
                 case '==':
-                case '=': {
+                case '=':
                     $res2 = $this->config->value2 == $uservalue;
                     break;
-                }
 
-                case '!=': {
+                case '!=':
                     $res2 = $this->config->value2 != $uservalue;
                     break;
-                }
 
-                case '>': {
+                case '>':
                     $res2 = $uservalue > $this->config->value2;
                     break;
-                }
 
-                case '<': {
+                case '<':
                     $res2 = $uservalue < $this->config->value2;
                     break;
-                }
 
-                case '>=': {
+                case '>=':
                     $res2 = $uservalue >= $this->config->value2;
                     break;
-                }
 
-                case '<=': {
+                case '<=':
                     $res2 = $uservalue <= $this->config->value2;
                     break;
-                }
             }
 
             switch ($this->config->op) {
-                case '&&': {
+                case '&&':
                     $res = $res1 && $res2;
                     break;
-                }
 
-                case '||': {
+                case '||':
                     $res = $res1 || $res2;
                     break;
-                }
 
-                case '^': {
+                case '^':
                     $res = $res1 ^ $res2;
                     break;
-                }
             }
-
         } else {
             $res = @$res1;
         }
 
         if (@$res) {
-            $this->config->text_match = file_rewrite_pluginfile_urls($this->config->text_match, 'pluginfile.php',
-                                                                $this->context->id, 'block_profilespecifichtml', 'match', null);
+            $this->config->text_match = file_rewrite_pluginfile_urls(
+                $this->config->text_match,
+                'pluginfile.php',
+                $this->context->id,
+                'block_profilespecifichtml',
+                'match',
+                null
+            );
             $this->content->text .= format_text(@$this->config->text_match, FORMAT_HTML, $filteropt);
         } else {
-            $this->config->text_nomatch = file_rewrite_pluginfile_urls($this->config->text_nomatch, 'pluginfile.php',
-                                                                $this->context->id, 'block_profilespecifichtml', 'nomatch', null);
+            $this->config->text_nomatch = file_rewrite_pluginfile_urls(
+                $this->config->text_nomatch,
+                'pluginfile.php',
+                $this->context->id,
+                'block_profilespecifichtml',
+                'nomatch',
+                null
+            );
             $this->content->text .= format_text(@$this->config->text_nomatch, FORMAT_HTML, $filteropt);
         }
         $this->content->footer = '';
@@ -280,19 +277,37 @@ class block_profilespecifichtml extends block_base {
 
         $config = clone($data);
         // Move embedded files into a proper filearea and adjust HTML links.
-        $config->text_all = file_save_draft_area_files($data->text_all['itemid'], $this->context->id,
-                                                       'block_profilespecifichtml', 'content', 0,
-                                                       ['subdirs' => true], $data->text_all['text']);
+        $config->text_all = file_save_draft_area_files(
+            $data->text_all['itemid'],
+            $this->context->id,
+            'block_profilespecifichtml',
+            'content',
+            0,
+            ['subdirs' => true],
+            $data->text_all['text']
+        );
         $config->format_all = (!isset($data->text_all['format'])) ? FORMAT_MOODLE : $data->text_all['format'];
 
-        $config->text_match = file_save_draft_area_files($data->text_match['itemid'], $this->context->id,
-                                                         'block_profilespecifichtml', 'match', 0, ['subdirs' => true],
-                                                         $data->text_match['text']);
+        $config->text_match = file_save_draft_area_files(
+            $data->text_match['itemid'],
+            $this->context->id,
+            'block_profilespecifichtml',
+            'match',
+            0,
+            ['subdirs' => true],
+            $data->text_match['text']
+        );
         $config->format_match = (!isset($data->text_match['format'])) ? FORMAT_MOODLE : $data->text_match['format'];
 
-        $config->text_nomatch = file_save_draft_area_files($data->text_nomatch['itemid'], $this->context->id,
-                                                           'block_profilespecifichtml', 'nomatch', 0,
-                                                           ['subdirs' => true], $data->text_nomatch['text']);
+        $config->text_nomatch = file_save_draft_area_files(
+            $data->text_nomatch['itemid'],
+            $this->context->id,
+            'block_profilespecifichtml',
+            'nomatch',
+            0,
+            ['subdirs' => true],
+            $data->text_nomatch['text']
+        );
         $config->format_nomatch = (!isset($data->text_nomatch['format'])) ? FORMAT_MOODLE : $data->text_nomatch['format'];
 
         parent::instance_config_save($config, $nolongerused);
@@ -309,4 +324,3 @@ class block_profilespecifichtml extends block_base {
         return empty($this->config->title);
     }
 }
-

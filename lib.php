@@ -64,8 +64,10 @@ function block_profilespecifichtml_pluginfile($course, $birecordorcm, $context, 
     $filename = array_pop($args);
     $filepath = $args ? '/'.implode('/', $args).'/' : '/';
 
-    if (!($file = $fs->get_file($context->id, 'block_profilespecifichtml', $filearea, 0, $filepath, $filename)) ||
-            $file->is_directory()) {
+    if (
+        !($file = $fs->get_file($context->id, 'block_profilespecifichtml', $filearea, 0, $filepath, $filename)) ||
+            $file->is_directory()
+    ) {
         send_file_not_found();
         return false;
     }

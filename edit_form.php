@@ -31,7 +31,6 @@
  * Block profilespecifichtml edit form class.
  */
 class block_profilespecifichtml_edit_form extends block_edit_form {
-
     /**
      * Specific definition.
      * @param mixed $mform
@@ -113,7 +112,7 @@ class block_profilespecifichtml_edit_form extends block_edit_form {
     public function set_data($defaults, &$files = null) {
 
         if (!isset($this->block->config)) {
-            $this->block->config = new StdClass;
+            $this->block->config = new StdClass();
             $this->block->config->text_all = '';
             $this->block->config->field1 = '';
             $this->block->config->field2 = '';
@@ -125,7 +124,6 @@ class block_profilespecifichtml_edit_form extends block_edit_form {
         $textmatch = '';
         $textnomatch = '';
         if (!empty($this->block->config) && is_object($this->block->config)) {
-
             // Draft file handling for all.
             $textall = $this->block->config->text_all;
             $draftideditor = file_get_submitted_draft_itemid('config_text_all');
@@ -134,9 +132,15 @@ class block_profilespecifichtml_edit_form extends block_edit_form {
             } else {
                 $currenttext = $textall;
             }
-            $defaults->config_text_all['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                         'block_profilespecifichtml', 'content', 0,
-                                                                         ['subdirs' => true], $currenttext);
+            $defaults->config_text_all['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_profilespecifichtml',
+                'content',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text_all['itemid'] = $draftideditor;
             $defaults->config_text_all['format'] = @$this->block->config->format;
 
@@ -148,9 +152,15 @@ class block_profilespecifichtml_edit_form extends block_edit_form {
             } else {
                 $currenttext = $textmatch;
             }
-            $defaults->config_text_match['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                           'block_profilespecifichtml', 'match', 0,
-                                                                           ['subdirs' => true], $currenttext);
+            $defaults->config_text_match['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_profilespecifichtml',
+                'match',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text_match['itemid'] = $draftideditor;
             $defaults->config_text_match['format'] = @$this->block->config->format;
 
@@ -162,9 +172,15 @@ class block_profilespecifichtml_edit_form extends block_edit_form {
             } else {
                 $currenttext = $textnomatch;
             }
-            $defaults->config_text_nomatch['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                             'block_profilespecifichtml', 'nomatch', 0,
-                                                                             ['subdirs' => true], $currenttext);
+            $defaults->config_text_nomatch['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_profilespecifichtml',
+                'nomatch',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text_nomatch['itemid'] = $draftideditor;
             $defaults->config_text_nomatch['format'] = @$this->block->config->format;
         }
@@ -184,7 +200,7 @@ class block_profilespecifichtml_edit_form extends block_edit_form {
         parent::set_data($defaults);
 
         // Restore $text in each.
-        $this->block->config = new StdClass;
+        $this->block->config = new StdClass();
         $this->block->config->text_all = $textall;
         $this->block->config->text_match = $textmatch;
         $this->block->config->text_nomatch = $textnomatch;
